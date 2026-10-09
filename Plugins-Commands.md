@@ -1,4 +1,4 @@
-# Mellow-MD: Commands
+## Commands
 
 Every command is a plugin file in the `plugins/` folder. The command name is the file name without `.js`. Type your configured prefix before the name, for example `ping` becomes `<prefix>ping`. In usage, `<value>` is something you fill in, and `a|b` means pick one.
 
