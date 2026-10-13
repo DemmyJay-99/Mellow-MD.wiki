@@ -49,6 +49,12 @@ On Termux, the setup script opens `config.env` in nano for you. Fill in your val
 | `YT_COOKIE` | A Netscape-format cookie from youtube.com. It must be wrapped in double quotes. |
 | `GENIUS_API_KEY` | Your API key for the Genius lyrics API. Needed for the bot to fetch lyrics. |
 
+### Database
+
+| Setting | What it does |
+| --- | --- |
+| `MONGO_URL` | Your MongoDB connection URL. If it is not set, the bot uses SQLite instead. |
+
 ### Developer
 
 | Setting | What it does |
@@ -82,6 +88,10 @@ REACT_EMOJI =
 ALWAYS_ONLINE =
 STICKER_PACKNAME =
 WARN_LIMIT =
+
+# MongoDB connection URL.
+# Defaults to SQLite if undefined.
+MONGO_URL =
 
 # Netscape format cookie from youtube.com.
 # Must be wrapped in double quotes.
