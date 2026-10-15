@@ -42,11 +42,10 @@ On Termux, the setup script opens `config.env` in nano for you. Fill in your val
 | `BANK_NUMBER` | Account number included in the account details the bot sends when a user runs the bank command. |
 | `BANK_ACCOUNT_NAME` | Account holder name included in the account details the bot sends when a user runs the bank command. |
 
-### Keys and cookies
+### Keys
 
 | Setting | What it does |
 | --- | --- |
-| `YT_COOKIE` | A Netscape-format cookie from youtube.com. It must be wrapped in double quotes. |
 | `GENIUS_API_KEY` | Your API key for the Genius lyrics API. Needed for the bot to fetch lyrics. |
 
 ### Database
@@ -61,6 +60,21 @@ On Termux, the setup script opens `config.env` in nano for you. Fill in your val
 | --- | --- |
 | `EXPLICIT_LOGS` | Turns on more detailed logging. |
 | `MSG_MAX_AGE` | Maximum message age, in milliseconds. |
+
+## YouTube cookies
+
+Cookies are optional. If YouTube blocks the bot's downloads, give the bot your YouTube cookies with the `ytcookie` command. There is no setting in `config.env` for this.
+
+1. Open a private (incognito) window and log in to YouTube.
+2. In the same tab, go to `https://www.youtube.com/robots.txt`. This stops YouTube from rotating the cookie while you export it.
+3. Use a cookie-export extension, such as "Get cookies.txt LOCALLY", to export the cookies for youtube.com in Netscape format. Make sure the file is named `cookies.txt`.
+4. Close the private window without logging out, so the session stays valid.
+5. In WhatsApp, send `cookies.txt` to the bot as a document, then reply to that document with `ytcookie`.
+
+**Important**
+
+- Use a throwaway Google account, not your main one. The cookie gives full access to the account, and YouTube can flag accounts that are used for downloading.
+- Keep the cookie private. If it leaks, log out of that session.
 
 ## Template
 
@@ -92,10 +106,6 @@ WARN_LIMIT =
 # MongoDB connection URL.
 # Defaults to SQLite if undefined.
 MONGO_URL =
-
-# Netscape format cookie from youtube.com.
-# Must be wrapped in double quotes.
-YT_COOKIE =
 
 # API KEYS
 GENIUS_API_KEY =
