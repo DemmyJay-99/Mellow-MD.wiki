@@ -18,7 +18,7 @@ On Termux, the setup script opens `config.env` in nano for you. Fill in your val
 
 | Setting | What it does |
 | --- | --- |
-| `PREFIX` | Comma-separated list of command prefixes, e.g. `!,.,#`. Commas themselves cannot be used as prefixes. |
+| `PREFIX` | Comma-separated list of command prefixes, e.g. `!,.,#`. Commas themselves cannot be used as prefixes. The owner can also change the prefix from chat with the \`prefix\` command. |
 | `TIMEZONE` | The bot's timezone, e.g. `Asia/Kolkata`. |
 | `AUTO_UPDATE_BOT` | Whether the bot updates itself automatically. |
 | `REACT_EMOJI` | The emoji the bot reacts with. |
