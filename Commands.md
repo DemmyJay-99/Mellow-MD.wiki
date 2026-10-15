@@ -1,4 +1,4 @@
-## Commands
+# Mellow-MD: Commands
 
 Every command is a plugin file in the `plugins/` folder. The command name is the file name without `.js`. Type your configured prefix before the name, for example `ping` becomes `<prefix>ping`. In usage, `<value>` is something you fill in, and `a|b` means pick one.
 
@@ -98,5 +98,6 @@ Every command is a plugin file in the `plugins/` folder. The command name is the
 | `allvars` | Get all environment variables | `allvars` | none |
 | `plugin` | Install external plugins | `plugin <url>`, or reply to a URL with `plugin` | `install` |
 | `delplugin` | Uninstall external plugins | `delplugin <plugin name>` | `uninstall` |
+| `ytcookie` | Set the YouTube cookie used for downloads | Reply to a document named `cookies.txt` with `ytcookie` | none |
 | `update` | Update the bot | `update` to check for updates, `update now` to update immediately | none |
 | `restart` | Restart the bot | `restart` | `reboot`, `reload`, `rs` |
