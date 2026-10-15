@@ -96,6 +96,7 @@ Every command is a plugin file in the `plugins/` folder. The command name is the
 | `getvar` | Get environment variables | `getvar <variable>` | none |
 | `delvar` | Delete environment variables | `delvar <variable>` | `deletevar`, `removevar`, `unsetvar`, `dvar` |
 | `allvars` | Get all environment variables | `allvars` | none |
+| `prefix` | Update the command prefix | `prefix <new prefix>` | none |
 | `plugin` | Install external plugins | `plugin <url>`, or reply to a URL with `plugin` | `install` |
 | `delplugin` | Uninstall external plugins | `delplugin <plugin name>` | `uninstall` |
 | `ytcookie` | Set the YouTube cookie used for downloads | Reply to a document named `cookies.txt` with `ytcookie` | none |
