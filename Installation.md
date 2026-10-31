@@ -1,7 +1,5 @@
 # Mellow-MD: Installation Guide
 
-Mellow-MD is a multi-device WhatsApp bot built with Node.js and the Baileys library. This guide gets it running on a hosting panel.
-
 ## Panel deployment
 
 The quickest way to run the bot is on a hosting panel. No local setup is needed.
@@ -33,3 +31,12 @@ bash <(curl -fsSL https://raw.githubusercontent.com/DemmyJay-99/Mellow-MD/master
 ```
 
 This script opens `config.env` in nano. Paste your session ID into the file, then save and exit (`Ctrl+O`, `Enter`, `Ctrl+X`).
+
+## VPS deployment
+
+Get your session ID first: go to [mellow-md.zone.id](https://mellow-md.zone.id/), click Session, and pair with your number.
+On your VPS, run:
+
+```
+sudo bash <(curl -fsSL https://raw.githubusercontent.com/DemmyJay-99/Mellow-MD/master/lib/vps.sh)
+```
