@@ -1,38 +1,58 @@
 # Mellow-MD: Configuration Guide
 
-Mellow-MD is configured through a `config.env` file. This guide lists each setting and what it does.
+Mellow-MD reads `config.env` from the project directory. Copy `.env.example` to `config.env` and fill in the settings you use. [Zapo configuration example](https://github.com/DemmyJay-99/Mellow-MD/blob/zapo-port/.env.example)
 
-## Editing config.env
+## WhatsApp sessions
 
-On Termux, the setup script opens `config.env` in nano for you. Fill in your values, then save and exit (`Ctrl+O`, `Enter`, `Ctrl+X`).
+The Zapo build reads its session registry from `sessions.json`. On first start it creates a registry with a single session named `default`. To run another WhatsApp account in the same process, add a session to the registry and restart the bot.
+
+```json
+{
+  "sessions": [{ "id": "default" }, { "id": "alt" }]
+}
+```
+
+Session IDs must be unique and start with a letter or number. The remaining characters can be letters, numbers, dots, underscores, or hyphens. Pair each account by selecting its session in the dashboard. The bot keeps each session's WhatsApp credentials in its own `.auth/<id>.sqlite` file. [Pairing instructions](https://github.com/DemmyJay-99/Mellow-MD/wiki/Installation#pair-whatsapp)
 
 ## Settings
 
-### Required
+### Pairing and storage
 
 | Setting | What it does |
 | --- | --- |
-| `SESSION_ID` | Your session ID from [mellow-md.zone.id](https://mellow-md.zone.id). The bot needs it to link to your WhatsApp account. |
+| `SESSIONS_FILE` | Path to the session registry. Defaults to `./sessions.json`. |
+| `PAIR_HOST` | Bind address of the pairing dashboard. Defaults to `127.0.0.1`. |
+| `PAIR_PORT` | Pairing dashboard port. Falls back to `PORT`, then `3000`. |
+| `SETTINGS_DB` | SQLite database for bot settings. Defaults to `./data/settings.sqlite`. Settings such as sudo users and group rules are scoped to the session ID. |
 
 ### General
 
 | Setting | What it does |
 | --- | --- |
-| `PREFIX` | Comma-separated list of command prefixes, e.g. `!,.,#`. Commas themselves cannot be used as prefixes. The owner can also change the prefix from chat with the \`prefix\` command. |
-| `TIMEZONE` | The bot's timezone, e.g. `Asia/Kolkata`. |
-| `AUTO_UPDATE_BOT` | Whether the bot updates itself automatically. |
-| `REACT_EMOJI` | The emoji the bot reacts with. |
-| `ALWAYS_ONLINE` | Whether the bot shows as always online. |
-| `STICKER_PACKNAME` | The pack name set on stickers the bot creates. |
-| `WARN_LIMIT` | How many warnings a user gets before action is taken. |
+| `PREFIX` | Comma-separated list of command prefixes, for example `PREFIX="!,.,#"`. Defaults to `!` and `.`. The bot owner can also change prefixes from chat with `prefix`. |
+| `TIMEZONE` | Timezone for timestamps and commands such as `time`, for example `Asia/Kolkata`. |
+| `AUTO_UPDATE_BOT` | Set to `true` to pull updates at startup. The bot also attempts a pull every 24 hours. |
+| `REACT_EMOJI` | The emoji the bot reacts with when processing a command. |
+| `ALWAYS_ONLINE` | Controls the **Always online** indicator in the startup message. |
+| `OWNER_NAME` | Owner name displayed in the startup message. |
+| `STICKER_PACKNAME` | Sticker pack name and optional author, written as `pack name,author`. |
+| `WARN_LIMIT` | How many warnings a user gets before removal. Defaults to `3`. |
 
 ### Status
 
 | Setting | What it does |
 | --- | --- |
-| `STATUS_ONLY_VIEW` | Contacts whose statuses the bot views. |
-| `STATUS_EXCEPT_VIEW` | Contacts whose statuses the bot skips. |
+| `STATUS_ONLY_VIEW` | Comma-separated contact JIDs eligible for automatic status actions. |
+| `STATUS_EXCEPT_VIEW` | Comma-separated contact JIDs to skip. |
 | `STATUS_DOWNLOAD_JID` | The JID that downloaded statuses are sent to. |
+
+### Antidelete storage
+
+| Setting | What it does |
+| --- | --- |
+| `ANTIDELETE_DB` | SQLite database for cached messages. Defaults to `./data/antidelete.sqlite`. |
+| `ANTIDELETE_MEDIA_DIR` | Directory for cached media. Defaults to `./tmp/antidelete`. |
+| `ANTIDELETE_MAX_MEDIA_BYTES` | Maximum size of a media file to cache, in bytes. Defaults to `15728640` (15 MiB). |
 
 ### Bank details
 
@@ -47,19 +67,13 @@ On Termux, the setup script opens `config.env` in nano for you. Fill in your val
 | Setting | What it does |
 | --- | --- |
 | `GENIUS_API_KEY` | Your API key for the Genius lyrics API. Needed for the bot to fetch lyrics. |
-
-### Database
-
-| Setting | What it does |
-| --- | --- |
-| `MONGO_URL` | Your MongoDB connection URL. If it is not set, the bot uses SQLite instead. |
+| `GROQ_API_KEY` | Your Groq API key. Needed for `transcribe`. |
 
 ### Developer
 
 | Setting | What it does |
 | --- | --- |
-| `EXPLICIT_LOGS` | Turns on more detailed logging. |
-| `MSG_MAX_AGE` | Maximum message age, in milliseconds. |
+| `EXPLICIT_LOGS` | Set to `true` for more detailed logging. |
 
 ## YouTube cookies
 
@@ -79,38 +93,45 @@ Cookies are optional. If YouTube blocks the bot's downloads, give the bot your Y
 ## Template
 
 ```dotenv
-# NECESSARY
-SESSION_ID =
+# Session, pairing, and storage overrides
+# SESSIONS_FILE=./sessions.json
+# PAIR_HOST=127.0.0.1
+# PAIR_PORT=3000
+# SETTINGS_DB=./data/settings.sqlite
 
-# CONFIG
+# General
+PREFIX=!,.
+TIMEZONE=
+AUTO_UPDATE_BOT=
+REACT_EMOJI=
+ALWAYS_ONLINE=
+OWNER_NAME=
+STICKER_PACKNAME=
+WARN_LIMIT=
 
-# Comma-separated list of prefixes.
-# Example: !,.,#
-# Note: commas themselves cannot be used as prefixes.
-PREFIX =
-BANK_NAME =
-BANK_NUMBER =
-BANK_ACCOUNT_NAME =
-STATUS_ONLY_VIEW =
-STATUS_EXCEPT_VIEW =
-STATUS_DOWNLOAD_JID =
-# TIMEZONE example: "Asia/Kolkata"
-TIMEZONE =
+# Status
+STATUS_ONLY_VIEW=
+STATUS_EXCEPT_VIEW=
+STATUS_DOWNLOAD_JID=
 
-AUTO_UPDATE_BOT =
-REACT_EMOJI =
-ALWAYS_ONLINE =
-STICKER_PACKNAME =
-WARN_LIMIT =
+# Antidelete overrides
+# ANTIDELETE_DB=./data/antidelete.sqlite
+# ANTIDELETE_MEDIA_DIR=./tmp/antidelete
+# ANTIDELETE_MAX_MEDIA_BYTES=15728640
 
-# MongoDB connection URL.
-# Defaults to SQLite if undefined.
-MONGO_URL =
+# Bank details
+BANK_NAME=
+BANK_NUMBER=
+BANK_ACCOUNT_NAME=
 
-# API KEYS
-GENIUS_API_KEY =
+# API keys
+GENIUS_API_KEY=
+GROQ_API_KEY=
 
-# DEV
-EXPLICIT_LOGS =
-MSG_MAX_AGE = # in milliseconds
+# Developer
+EXPLICIT_LOGS=
 ```
+
+## Baileys configuration
+
+The Baileys build on `master` uses the hosted `SESSION_ID` in `config.env`. [Baileys configuration example](https://github.com/DemmyJay-99/Mellow-MD/blob/master/.env.example)
