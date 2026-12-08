@@ -7,4 +7,4 @@ The Zapo port is available on the `zapo-port` branch. It can run multiple WhatsA
 - [Commands](https://github.com/DemmyJay-99/Mellow-MD/wiki/Commands)
 - [Adding plugins](https://github.com/DemmyJay-99/Mellow-MD/wiki/Adding-plugins)
 
-The default `master` branch uses Baileys. [Baileys deployment guides](https://github.com/DemmyJay-99/Mellow-MD/wiki/Installation#baileys-deployments)
+The default `master` branch uses Baileys. [Baileys documentation archive](https://github.com/DemmyJay-99/Mellow-MD/wiki/Baileys)

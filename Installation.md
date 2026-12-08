@@ -37,46 +37,16 @@ Start with a fresh `zapo-port` checkout, carry over the `config.env` settings yo
 
 ## Baileys deployments
 
-The steps below use the Baileys build on `master` and its hosted session ID.
+The default `master` branch uses Baileys. [Baileys installation guide](https://github.com/DemmyJay-99/Mellow-MD/wiki/Baileys-Installation)
 
 ### Panel deployment
 
-The quickest way to run the bot is on a hosting panel. No local setup is needed.
-
-1. Go to [mellow-md.zone.id](https://mellow-md.zone.id).
-2. Click **Session**, enter your number, and get your pairing code.
-3. Pair your WhatsApp account with the code. The bot sends your session ID to your WhatsApp DM.
-4. Go to **Deployments** and select **Panel**.
-5. Scroll to the bottom and paste the session ID from your WhatsApp DM.
-6. Click **Download script** to get an `index.js` file.
-7. Upload `index.js` to your panel server and hit **Start**.
+[Baileys panel instructions](https://github.com/DemmyJay-99/Mellow-MD/wiki/Baileys-Installation#panel-deployment)
 
 ### Termux installation
 
-Installing on Termux takes two commands. Get your session ID first: go to [mellow-md.zone.id](https://mellow-md.zone.id), click **Session**, and pair with your number.
-
-**Step 1.** In Termux, run:
-
-```
-bash <(curl -fsSL https://raw.githubusercontent.com/DemmyJay-99/Mellow-MD/master/lib/termux/install.sh)
-```
-
-This script sets up Ubuntu through proot-distro and logs you in to it.
-
-**Step 2.** Once you are logged in to Ubuntu, run:
-
-```
-bash <(curl -fsSL https://raw.githubusercontent.com/DemmyJay-99/Mellow-MD/master/lib/termux/setup.sh)
-```
-
-This script opens `config.env` in nano. Paste your session ID into the file, then save and exit (`Ctrl+O`, `Enter`, `Ctrl+X`).
+[Baileys Termux instructions](https://github.com/DemmyJay-99/Mellow-MD/wiki/Baileys-Installation#termux-installation)
 
 ### VPS deployment
 
-Get your session ID first: go to [mellow-md.zone.id](https://mellow-md.zone.id/), click Session, and pair with your number.
-On your VPS, run:
-
-```
-curl -fsSL https://raw.githubusercontent.com/DemmyJay-99/Mellow-MD/master/lib/vps.sh -o mellow-vps.sh
-bash mellow-vps.sh
-```
+[Baileys VPS instructions](https://github.com/DemmyJay-99/Mellow-MD/wiki/Baileys-Installation#vps-deployment)

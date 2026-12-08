@@ -134,4 +134,4 @@ EXPLICIT_LOGS=
 
 ## Baileys configuration
 
-The Baileys build on `master` uses the hosted `SESSION_ID` in `config.env`. [Baileys configuration example](https://github.com/DemmyJay-99/Mellow-MD/blob/master/.env.example)
+The Baileys build on `master` uses the hosted `SESSION_ID` in `config.env`. [Baileys configuration guide](https://github.com/DemmyJay-99/Mellow-MD/wiki/Baileys-Configuration)

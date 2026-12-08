@@ -4,6 +4,8 @@ This reference covers the Zapo build on `zapo-port`. A command's main name is de
 
 The linked bot account and its sudo users can run owner commands. To let group members use a command, run `enable <command>` in that group using the main command name.
 
+The default `master` branch uses Baileys. [Baileys command reference](https://github.com/DemmyJay-99/Mellow-MD/wiki/Baileys-Commands)
+
 ## General
 
 | Command | Info | Usage | Aliases |

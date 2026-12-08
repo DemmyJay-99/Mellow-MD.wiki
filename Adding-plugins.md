@@ -2,6 +2,8 @@
 
 A plugin is a single JavaScript file that exports one command object. The Zapo build loads local files from `plugins/` at startup and loads installed Gists from `plugins/eplugins/`.
 
+The default `master` branch uses Baileys. [Baileys plugin guide](https://github.com/DemmyJay-99/Mellow-MD/wiki/Baileys-Adding-plugins)
+
 ## 1. Quick start
 
 1. Create `plugins/hello.js` with the example below.
