@@ -2,7 +2,7 @@
 
 This reference covers the Zapo build on `zapo-port`. A command's main name is defined by the plugin's `name` field. Type your configured prefix before the name, for example `.ping`. In usage, angle brackets mark values you supply, square brackets mark optional arguments, and a pipe separates choices. [Plugin source](https://github.com/DemmyJay-99/Mellow-MD/tree/zapo-port/plugins)
 
-The linked bot account and its sudo users can run owner commands. To let group members use a command, run `enable <command>` in that group using the main command name.
+The linked bot account and its sudo users can run owner commands. In a group, pass one or more command names or aliases to `enable` or `disable` to change access for members. For example, `.enable ping s` enables `ping` and `sticker`. Send either command without arguments to list the commands enabled for group members.
 
 The default `master` branch uses Baileys. [Baileys command reference](https://github.com/DemmyJay-99/Mellow-MD/wiki/Baileys-Commands)
 
@@ -43,15 +43,17 @@ The default `master` branch uses Baileys. [Baileys command reference](https://gi
 | `gclabel` | Set the bot's member label in a group | `gclabel <label>` | none |
 | `gpp` | Set group profile picture | Reply to an image with `gpp` | none |
 | `setwallpaper` | Set or clear the group wallpaper | Reply to an image with `setwallpaper`, or use `setwallpaper <image URL>` or `setwallpaper clear`. Send `setwallpaper` for stock and solid options. | `wallpaper`, `chatwallpaper`, `settheme` |
-| `welcome` | Toggle welcome messages for new group members | `welcome <on\|off>` | none |
-| `goodbye` | Toggle goodbye messages for leaving group members | `goodbye <on\|off>` | none |
-| `antilink` | Enable or disable antilink | `antilink on\|off\|set <warn\|kick\|delete>` | `alink` |
-| `antigstatus` | Moderate WhatsApp status posts that mention the group | `antigstatus on`, `antigstatus off`, or `antigstatus set <warn\|kick\|delete>` | `agstatus` |
+| `welcome` | Toggle welcome messages for new group members | `welcome [on\|off]` | none |
+| `goodbye` | Toggle goodbye messages for leaving group members | `goodbye [on\|off]` | none |
+| `antilink` | Configure moderation of links in group messages | `antilink [on\|off\|set <warn\|kick\|delete>]` | `alink` |
+| `antigstatus` | Moderate WhatsApp status posts that mention the group | `antigstatus [on\|off\|set <warn\|kick\|delete>]` | `agstatus` |
 | `warn` | Warn a user | `warn <@user>` | none |
 | `getwarn` | Get the number of warnings a user has | `getwarn @user` | none |
 | `warnreset` | Reset warn count for a group member | Reply to a member or mention them | `wr` |
-| `enable` | Enable a command for a specific group | `enable <command>`, or `enable` to list enabled commands | none |
-| `disable` | Disable a command for a specific group | `disable <command>` | none |
+| `enable` | Enable commands for group members | `enable [command ...]` | none |
+| `disable` | Disable commands for group members | `disable [command ...]` | none |
+
+Send `welcome`, `goodbye`, `antilink`, or `antigstatus` without arguments to see its current settings.
 
 ## Downloaders
 
@@ -71,11 +73,15 @@ The default `master` branch uses Baileys. [Baileys command reference](https://gi
 
 | Command | Info | Usage | Aliases |
 | --- | --- | --- | --- |
-| `sticker` | Convert an image or video to a sticker | Reply to an image or video message with `sticker` | `s` |
+| `sticker` | Convert an image, video, or text message to a sticker | Reply to the message with `sticker` | `s` |
 | `asticker` | Make an audio sticker | Reply to a video with `asticker`, or reply to audio with `asticker` and then reply to a sticker with `asticker` to attach it. | `astick`, `astik` |
 | `take` | Change the sticker by updating its metadata | Reply to a sticker with `take` | none |
+| `toimg` | Convert a sticker to PNG | Reply to a sticker with `toimg`. For an animated sticker, this returns its first frame. | none |
+| `topdf` | Convert an image to a single-page A4 PDF | Reply to a photo or an image sent as a document with `topdf` | none |
 | `mp3` | Convert audio or video to MP3 | Reply to an audio, video, or media document message with `mp3` | none |
-| `mp4` | Convert video to MP4 | Reply to a video or video document with `mp4` | none |
+| `mp4` | Convert a video or animated sticker to MP4 | Reply to a video, video file, or animated sticker with `mp4` | none |
+| `togif` | Send a video or animated sticker as a WhatsApp GIF | Reply to a video, video note, video file, or animated sticker with `togif` | none |
+| `frame` | Extract a video frame as a PNG image | Reply to a video, video note, or video file with `frame [seconds]`. Time defaults to `0` and can be fractional, for example `0.5`. | none |
 | `vnote` | Convert audio or video into a voice note | Reply to an audio, video, or media document message with `vnote` | none |
 | `transcribe` | Transcribe an audio message using Groq | Reply to an audio message with `transcribe`. Requires `GROQ_API_KEY`. | `ts` |
 | `reverse` | Reverse video or audio | Reply to a video or audio with `reverse` | none |
@@ -91,7 +97,7 @@ The default `master` branch uses Baileys. [Baileys command reference](https://gi
 | `edit` | Edit a quoted message sent by the bot account | Reply to the message with `edit <new text>` | none |
 | `pin` | Pin a quoted message | Reply with `pin [days]`. Choose `1`, `7`, or `30` days. The default is `1`. | none |
 | `unpin` | Unpin a quoted message | Reply to the message with `unpin` | none |
-| `antidelete` | Forward cached copies of deleted messages | `antidelete me`, `antidelete <jid>`, or `antidelete off` | `antidel`, `adel` |
+| `antidelete` | Forward cached copies of deleted messages | `antidelete me`, `antidelete <jid>`, `antidelete off`, or `antidelete` to view its current setting | `antidel`, `adel` |
 | `autostatus` | Configure automatic viewing, reactions, or downloads for statuses | `autostatus on\|off`, `autostatus <view\|like\|dl> <on\|off>`, or `autostatus` to view settings | `astatus`, `as` |
 | `addpp` | Add profile picture | Reply to an image with `addpp` | none |
 | `rmpp` | Remove profile picture | `rmpp` | none |

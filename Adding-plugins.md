@@ -62,6 +62,10 @@ The bot calls `execute` with one object. Destructure the fields your plugin uses
 
 Use `client.client` when you need the underlying Zapo `WaClient`. Return or await the `sendMessage` call so the command handler can report errors. [WhatsApp adapter](https://github.com/DemmyJay-99/Mellow-MD/blob/zapo-port/lib/adapters.js)
 
+Use `client.messages` and `client.contacts` to access the session's message and contact stores. For example, `await client.messages.getById(id)` looks up a stored message by ID. [Sticker plugin example](https://github.com/DemmyJay-99/Mellow-MD/blob/zapo-port/plugins/sticker.js)
+
+To send a video as a WhatsApp GIF, include `gifPlayback: true` in the video payload. [GIF conversion example](https://github.com/DemmyJay-99/Mellow-MD/blob/zapo-port/plugins/togif.js)
+
 ## 5. Sharing your plugin
 
 Put the plugin in a GitHub Gist with one `.js` file. From the bot account, run `.plugin <gist-url>` to load it into the running bot. Use `.delplugin <command>` to uninstall it. [Commands](https://github.com/DemmyJay-99/Mellow-MD/wiki/Commands)

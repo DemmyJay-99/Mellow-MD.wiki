@@ -12,7 +12,7 @@ The Zapo build reads its session registry from `sessions.json`. On first start i
 }
 ```
 
-Session IDs must be unique and start with a letter or number. The remaining characters can be letters, numbers, dots, underscores, or hyphens. Pair each account by selecting its session in the dashboard. The bot keeps each session's WhatsApp credentials in its own `.auth/<id>.sqlite` file. [Pairing instructions](https://github.com/DemmyJay-99/Mellow-MD/wiki/Installation#pair-whatsapp)
+Session IDs must be unique and start with a letter or number. The remaining characters can be letters, numbers, dots, underscores, or hyphens. Pair each account by selecting its session in the dashboard. The bot keeps each session's WhatsApp credentials, messages, threads, and contact records in its own `.auth/<id>.sqlite` file. [Pairing instructions](https://github.com/DemmyJay-99/Mellow-MD/wiki/Installation#pair-whatsapp)
 
 ## Settings
 
@@ -48,11 +48,13 @@ Session IDs must be unique and start with a letter or number. The remaining char
 
 ### Antidelete storage
 
+Antidelete caches supported messages received while it is enabled for the session. Its cleanup removes entries and their media after the 48-hour cutoff. [Antidelete command](https://github.com/DemmyJay-99/Mellow-MD/wiki/Commands#messages-status-and-profile)
+
 | Setting | What it does |
 | --- | --- |
 | `ANTIDELETE_DB` | SQLite database for cached messages. Defaults to `./data/antidelete.sqlite`. |
 | `ANTIDELETE_MEDIA_DIR` | Directory for cached media. Defaults to `./tmp/antidelete`. |
-| `ANTIDELETE_MAX_MEDIA_BYTES` | Maximum size of a media file to cache, in bytes. Defaults to `15728640` (15 MiB). |
+| `ANTIDELETE_MAX_MEDIA_BYTES` | Maximum size of a media file to cache, in bytes. Defaults to `52428800` (50 MiB). |
 
 ### Bank details
 
@@ -74,6 +76,8 @@ Session IDs must be unique and start with a letter or number. The remaining char
 | Setting | What it does |
 | --- | --- |
 | `EXPLICIT_LOGS` | Set to `true` for more detailed logging. |
+
+Session-scoped logs are labeled with the linked WhatsApp number. Before pairing, the label is the session ID.
 
 ## YouTube cookies
 
@@ -117,7 +121,7 @@ STATUS_DOWNLOAD_JID=
 # Antidelete overrides
 # ANTIDELETE_DB=./data/antidelete.sqlite
 # ANTIDELETE_MEDIA_DIR=./tmp/antidelete
-# ANTIDELETE_MAX_MEDIA_BYTES=15728640
+# ANTIDELETE_MAX_MEDIA_BYTES=52428800
 
 # Bank details
 BANK_NAME=
