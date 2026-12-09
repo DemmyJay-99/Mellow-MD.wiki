@@ -60,6 +60,8 @@ The bot calls `execute` with one object. Destructure the fields your plugin uses
 | `ctxInfo` | Message context, including quote and mention data. |
 | `pushname` | Sender's WhatsApp display name. |
 
+In builds with the translation preview, `argumentText` holds the text after the command name with internal spaces and line breaks preserved. [Translation preview](https://github.com/DemmyJay-99/Mellow-MD/wiki/Commands#translation-preview)
+
 Use `client.client` when you need the underlying Zapo `WaClient`. Return or await the `sendMessage` call so the command handler can report errors. [WhatsApp adapter](https://github.com/DemmyJay-99/Mellow-MD/blob/zapo-port/lib/adapters.js)
 
 Use `client.messages` and `client.contacts` to access the session's message and contact stores. For example, `await client.messages.getById(id)` looks up a stored message by ID. [Sticker plugin example](https://github.com/DemmyJay-99/Mellow-MD/blob/zapo-port/plugins/sticker.js)

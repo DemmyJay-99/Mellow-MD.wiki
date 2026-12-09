@@ -89,6 +89,16 @@ Send `welcome`, `goodbye`, `antilink`, or `antigstatus` without arguments to see
 | `morse` | Convert text to morse code | `morse <text>` | none |
 | `demorse` | Convert morse code to text | `demorse <morse code>` | none |
 
+## Translation preview
+
+The `translate` command sends typed or quoted text to Groq, which detects the source language and translates it. Set `GROQ_API_KEY` in `config.env` on a Zapo build that includes the preview. [API key settings](https://github.com/DemmyJay-99/Mellow-MD/wiki/Configuration#keys)
+
+- Send `.translate fr Hello` to translate `Hello` into French.
+- Reply to a message with `.translate es` to translate it into Spanish.
+- Reply with `.translate` to translate the message into English.
+
+Language codes are case-insensitive. The preview lists supported codes in `translate-languages.txt`.
+
 ## Messages, status and profile
 
 | Command | Info | Usage | Aliases |

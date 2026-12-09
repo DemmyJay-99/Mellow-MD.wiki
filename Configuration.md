@@ -69,7 +69,7 @@ Antidelete caches supported messages received while it is enabled for the sessio
 | Setting | What it does |
 | --- | --- |
 | `GENIUS_API_KEY` | Your API key for the Genius lyrics API. Needed for the bot to fetch lyrics. |
-| `GROQ_API_KEY` | Your Groq API key. Needed for `transcribe`. |
+| `GROQ_API_KEY` | Your Groq API key. Required for `transcribe` and the `translate` preview. [Translation preview](https://github.com/DemmyJay-99/Mellow-MD/wiki/Commands#translation-preview) |
 
 ### Developer
 
